@@ -11,6 +11,7 @@ return new class extends Migration
     {
         Schema::create('passage', function (Blueprint $table) {
             $table->id();
+            $table->string('title');
             $table->text('content');
             $table->unsignedSmallInteger('word_count');
             $table->unsignedMediumInteger('char_count');

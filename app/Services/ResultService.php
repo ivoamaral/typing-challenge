@@ -5,6 +5,7 @@ namespace App\Services;
 use App\DTOs\ResultData;
 use App\Models\Passage;
 use App\Models\Result;
+use App\Exceptions\AntiCheatException;
 
 /**
  * Service responsible for managing typing test results.
@@ -24,13 +25,17 @@ class ResultService
     {
         $passage = Passage::findOrFail($resultData->passageId);
 
-        $this->antiCheatService->validateOrFail(
-            $passage,
-            $resultData->wpm,
-            $resultData->accuracy,
-            $resultData->durationMs,
-            $resultData->keystrokes
-        );
+        try {
+            $this->antiCheatService->validateOrFail(
+                $passage,
+                $resultData->wpm,
+                $resultData->accuracy,
+                $resultData->durationMs,
+                $resultData->keystrokes
+            );
+        } catch (AntiCheatException $e) {
+            abort(422, $e->getMessage());
+        }
 
         $result = Result::create($resultData->toArray());
 

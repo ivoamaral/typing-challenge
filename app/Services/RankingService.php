@@ -30,6 +30,7 @@ class RankingService
     /**
      * Count how many results are better than the given result.
      * Better results are ranked by: WPM (higher is better) -> Accuracy (higher is better) -> Duration (lower is better)
+     * For tied results, older results rank higher.
      */
     private function countBetterResults(Result $result): int
     {
@@ -46,6 +47,13 @@ class RankingService
                       $subQuery->where('wpm', $result->wpm)
                                ->where('accuracy', $result->accuracy)
                                ->where('duration_ms', '<', $result->duration_ms);
+                  })
+                  // Results with identical stats but created earlier (older results rank higher)
+                  ->orWhere(function ($subQuery) use ($result) {
+                      $subQuery->where('wpm', $result->wpm)
+                               ->where('accuracy', $result->accuracy)
+                               ->where('duration_ms', $result->duration_ms)
+                               ->where('id', '<', $result->id);
                   });
         })->count();
     }

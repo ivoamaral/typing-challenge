@@ -22,6 +22,7 @@ class PassageFactory extends Factory
         $content = trim(implode(' ', $words));
 
         return [
+            'title' => $this->faker->sentence(mt_rand(2, 5)),
             'content' => $content,
             'word_count' => str_word_count($content),
             'char_count' => mb_strlen($content),

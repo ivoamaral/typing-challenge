@@ -23,7 +23,7 @@ class ResultController extends Controller
      * Validates the request, processes the result through business logic,
      * and returns a standardized response with ranking information.
      */
-    public function store(StoreResultRequest $request): ResultResource
+    public function store(StoreResultRequest $request)
     {
         $resultData = ResultData::fromRequest(
             $request->validated(),
@@ -33,9 +33,11 @@ class ResultController extends Controller
 
         $processedData = $this->resultService->createResult($resultData);
 
-        return new ResultResource(
+        $resource = new ResultResource(
             $processedData['result'],
             $processedData['ranking']
         );
+
+        return response()->json($resource, 201);
     }
 }

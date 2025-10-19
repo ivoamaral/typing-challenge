@@ -10,7 +10,10 @@ class Passage extends Model
 {
     use HasFactory;
 
+    protected $table = 'passage';
+
     protected $fillable = [
+        'title',
         'content',
         'word_count',
         'char_count',

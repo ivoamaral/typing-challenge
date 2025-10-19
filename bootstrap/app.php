@@ -12,7 +12,6 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->api('throttle:5,1');
         $middleware->alias([
             'throttle.results' => 'throttle:5,1',
         ]);

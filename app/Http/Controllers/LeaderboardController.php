@@ -12,22 +12,18 @@ class LeaderboardController extends Controller
         $limit = (int) $request->query('limit', 20);
         $limit = max(1, min($limit, 100)); // Cap the limit to prevent excessive data retrieval
 
-        $items = Result::query()
+        return Result::query()
             ->orderByDesc('wpm')
             ->orderByDesc('accuracy')
             ->orderBy('duration_ms')
             ->orderBy('created_at')
             ->limit($limit)
             ->get([
+                'id',
                 'wpm',
                 'accuracy',
                 'duration_ms',
                 'created_at',
             ]);
-
-        return response()->json([
-            'data' => $items,
-            'count' => $items->count(),
-        ]);
     }
 }

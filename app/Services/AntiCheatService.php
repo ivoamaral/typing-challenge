@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Passage;
+use App\Exceptions\AntiCheatException;
 
 /**
  * Service responsible for detecting possible cheating attempts
@@ -46,7 +47,7 @@ class AntiCheatService
     private function validateWpm(float $wpm): void
     {
         if ($wpm < self::MIN_WPM || $wpm > self::MAX_WPM) {
-            abort(422, sprintf(
+            throw new AntiCheatException(sprintf(
                 'Invalid WPM: %.1f. Must be between %.1f and %.1f.',
                 $wpm,
                 self::MIN_WPM,
@@ -61,7 +62,7 @@ class AntiCheatService
     private function validateAccuracy(float $accuracy): void
     {
         if ($accuracy < self::MIN_ACCURACY || $accuracy > self::MAX_ACCURACY) {
-            abort(422, sprintf(
+            throw new AntiCheatException(sprintf(
                 'Invalid accuracy: %.1f%%. Must be between %.1f%% and %.1f%%.',
                 $accuracy,
                 self::MIN_ACCURACY,
@@ -79,7 +80,7 @@ class AntiCheatService
         $minDurationMs = $this->calculateMinimumDuration($passage->char_count);
         
         if ($durationMs < $minDurationMs) {
-            abort(422, sprintf(
+            throw new AntiCheatException(sprintf(
                 'Duration too short: %dms. Minimum expected: %dms for %d characters.',
                 $durationMs,
                 $minDurationMs,
@@ -110,7 +111,7 @@ class AntiCheatService
         $averageInterval = $this->calculateAverageKeystrokeInterval($keystrokes);
         
         if ($averageInterval < self::MIN_KEYSTROKE_INTERVAL_MS) {
-            abort(422, sprintf(
+            throw new AntiCheatException(sprintf(
                 'Unrealistic keystroke timing: %.1fms average interval. Minimum: %dms.',
                 $averageInterval,
                 self::MIN_KEYSTROKE_INTERVAL_MS
