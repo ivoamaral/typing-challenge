@@ -1,0 +1,21 @@
+{
+  "id": "typing-challenge-env",
+  "name": "Typing Challenge - Local Development",
+  "values": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000/api",
+      "type": "default",
+      "enabled": true,
+      "description": "Base URL for the API server"
+    },
+    {
+      "key": "passageId",
+      "value": "1",
+      "type": "default",
+      "enabled": true,
+      "description": "Default passage ID for testing"
+    }
+  ],
+  "_postman_variable_scope": "environment"
+}
