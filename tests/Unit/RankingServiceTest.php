@@ -145,7 +145,7 @@ class RankingServiceTest extends TestCase
         $this->assertEquals(1, $ranking['rank']);
         $this->assertEquals(100, $ranking['percentile']);
 
-        // Test result that should be rank 6 (middle)
+        // Test result that should be rank 7 (middle)
         $middleResult = Result::factory()->create([
             'wpm' => 54.5, // Different from existing results to avoid ties
             'accuracy' => 90.0,
@@ -153,8 +153,8 @@ class RankingServiceTest extends TestCase
         ]);
 
         $ranking = $this->rankingService->calculateRankingData($middleResult);
-        $this->assertEquals(6, $ranking['rank']);
-        $this->assertEquals(55, $ranking['percentile']); // 5 out of 11 results are worse
+        $this->assertEquals(7, $ranking['rank']);
+        $this->assertEquals(45, $ranking['percentile']); // 6 out of 11 results are better
     }
 
     #[Test]

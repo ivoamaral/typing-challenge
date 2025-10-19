@@ -13,7 +13,7 @@ class ResultResourceTest extends TestCase
 {
     use RefreshDatabase;
 
-    /** @test */
+    #[Test]
     public function it_transforms_result_to_correct_format()
     {
         $result = Result::factory()->create([
@@ -44,7 +44,7 @@ class ResultResourceTest extends TestCase
         ], $array);
     }
 
-    /** @test */
+    #[Test]
     public function it_ensures_wpm_is_float()
     {
         $result = Result::factory()->create(['wpm' => '75']);
@@ -58,7 +58,7 @@ class ResultResourceTest extends TestCase
         $this->assertEquals(75.0, $array['wpm']);
     }
 
-    /** @test */
+    #[Test]
     public function it_ensures_accuracy_is_float()
     {
         $result = Result::factory()->create(['accuracy' => '95']);
@@ -72,7 +72,7 @@ class ResultResourceTest extends TestCase
         $this->assertEquals(95.0, $array['accuracy']);
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_missing_ranking_data()
     {
         $result = Result::factory()->create([
@@ -98,7 +98,7 @@ class ResultResourceTest extends TestCase
         ], $array);
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_partial_ranking_data()
     {
         $result = Result::factory()->create();
@@ -117,7 +117,7 @@ class ResultResourceTest extends TestCase
         $this->assertNull($array['percentile']);
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_zero_values_correctly()
     {
         $result = Result::factory()->create([
@@ -142,7 +142,7 @@ class ResultResourceTest extends TestCase
         $this->assertEquals(0, $array['percentile']);
     }
 
-    /** @test */
+    #[Test]
     public function it_preserves_precision_for_decimal_values()
     {
         $result = Result::factory()->create([
@@ -159,7 +159,7 @@ class ResultResourceTest extends TestCase
         $this->assertEquals(95.987654, $array['accuracy']);
     }
 
-    /** @test */
+    #[Test]
     public function it_formats_created_at_correctly()
     {
         $result = Result::factory()->create();
@@ -173,7 +173,7 @@ class ResultResourceTest extends TestCase
         $this->assertInstanceOf(\Illuminate\Support\Carbon::class, $array['created_at']);
     }
 
-    /** @test */
+    #[Test]
     public function it_excludes_sensitive_data()
     {
         $result = Result::factory()->create([
@@ -193,7 +193,7 @@ class ResultResourceTest extends TestCase
         $this->assertArrayNotHasKey('passage_id', $array);
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_large_numbers_correctly()
     {
         $result = Result::factory()->create([
@@ -217,7 +217,7 @@ class ResultResourceTest extends TestCase
         $this->assertEquals(100, $array['percentile']);
     }
 
-    /** @test */
+    #[Test]
     public function it_works_with_json_serialization()
     {
         $result = Result::factory()->create([
@@ -244,7 +244,7 @@ class ResultResourceTest extends TestCase
         $this->assertEquals(92, $decodedData['percentile']);
     }
 
-    /** @test */
+    #[Test]
     public function it_maintains_consistent_structure()
     {
         $result1 = Result::factory()->create();
@@ -266,7 +266,7 @@ class ResultResourceTest extends TestCase
         $this->assertEquals($expectedKeys, array_keys($array2));
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_constructor_with_only_result()
     {
         $result = Result::factory()->create();

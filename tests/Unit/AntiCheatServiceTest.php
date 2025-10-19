@@ -5,6 +5,7 @@ namespace Tests\Unit;
 use App\Services\AntiCheatService;
 use App\Models\Passage;
 use App\Exceptions\AntiCheatException;
+use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 
 class AntiCheatServiceTest extends TestCase
@@ -24,7 +25,7 @@ class AntiCheatServiceTest extends TestCase
         $this->passage->word_count = 20;
     }
 
-    /** @test */
+    #[Test]
     public function it_accepts_valid_typing_results()
     {
         // Valid data should not throw any exception
@@ -39,7 +40,7 @@ class AntiCheatServiceTest extends TestCase
         $this->assertTrue(true); // Test passes if no exception is thrown
     }
 
-    /** @test */
+    #[Test]
     public function it_rejects_wpm_above_maximum_limit()
     {
         $this->expectException(AntiCheatException::class);
@@ -53,7 +54,7 @@ class AntiCheatServiceTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_rejects_negative_wpm()
     {
         $this->expectException(AntiCheatException::class);
@@ -67,7 +68,7 @@ class AntiCheatServiceTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_rejects_accuracy_above_maximum()
     {
         $this->expectException(AntiCheatException::class);
@@ -81,7 +82,7 @@ class AntiCheatServiceTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_rejects_negative_accuracy()
     {
         $this->expectException(AntiCheatException::class);
@@ -95,7 +96,7 @@ class AntiCheatServiceTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_rejects_duration_too_short_for_passage_length()
     {
         $this->expectException(AntiCheatException::class);
@@ -109,7 +110,7 @@ class AntiCheatServiceTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_calculates_minimum_duration_correctly()
     {
         // For 100 characters at max 8 chars/second = 12.5 seconds = 12500ms minimum
@@ -124,7 +125,7 @@ class AntiCheatServiceTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_accepts_minimum_duration()
     {
         // Exactly at minimum should pass
@@ -138,7 +139,7 @@ class AntiCheatServiceTest extends TestCase
         $this->assertTrue(true);
     }
 
-    /** @test */
+    #[Test]
     public function it_skips_keystroke_validation_when_no_keystrokes_provided()
     {
         // Should not throw exception when no keystrokes provided
@@ -153,7 +154,7 @@ class AntiCheatServiceTest extends TestCase
         $this->assertTrue(true);
     }
 
-    /** @test */
+    #[Test]
     public function it_skips_keystroke_validation_when_insufficient_keystrokes()
     {
         // Should not throw exception when less than 20 keystrokes
@@ -174,7 +175,7 @@ class AntiCheatServiceTest extends TestCase
         $this->assertTrue(true);
     }
 
-    /** @test */
+    #[Test]
     public function it_rejects_unrealistic_keystroke_timing()
     {
         // Create keystrokes with very fast intervals (< 20ms average)
@@ -195,7 +196,7 @@ class AntiCheatServiceTest extends TestCase
         );
     }
 
-    /** @test */
+    #[Test]
     public function it_accepts_realistic_keystroke_timing()
     {
         // Create keystrokes with realistic intervals (>= 20ms average)
@@ -215,7 +216,7 @@ class AntiCheatServiceTest extends TestCase
         $this->assertTrue(true);
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_edge_case_of_exactly_20_keystrokes()
     {
         // Test boundary condition of exactly minimum keystroke count
@@ -235,7 +236,7 @@ class AntiCheatServiceTest extends TestCase
         $this->assertTrue(true);
     }
 
-    /** @test */
+    #[Test]
     public function it_validates_boundary_values_for_wpm()
     {
         // Test exactly at maximum WPM
@@ -257,7 +258,7 @@ class AntiCheatServiceTest extends TestCase
         $this->assertTrue(true);
     }
 
-    /** @test */
+    #[Test]
     public function it_validates_boundary_values_for_accuracy()
     {
         // Test exactly at maximum accuracy
@@ -279,7 +280,7 @@ class AntiCheatServiceTest extends TestCase
         $this->assertTrue(true);
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_very_short_passages()
     {
         $shortPassage = new Passage();
@@ -295,7 +296,7 @@ class AntiCheatServiceTest extends TestCase
         $this->assertTrue(true);
     }
 
-    /** @test */
+    #[Test]
     public function it_handles_very_long_passages()
     {
         $longPassage = new Passage();
