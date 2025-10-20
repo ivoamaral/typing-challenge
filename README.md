@@ -185,15 +185,9 @@ Returns top 20 results with rankings.
 
 ### Leaderboard
 - Top 20 global rankings
-- Medal badges for top 3 (🥇🥈🥉)
 - User stats (WPM, accuracy)
 - Relative timestamps
 - Auto-refresh capability
-
-### User Rank Display
-- Personal rank card
-- Percentile calculation
-- Detailed statistics
 
 ## 🔒 Anti-Cheat System
 
