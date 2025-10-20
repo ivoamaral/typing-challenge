@@ -15,7 +15,7 @@ class PassageFactory extends Factory
     public function definition(): array
     {
         $paragraphs = $this->faker->paragraphs(mt_rand(3, 7));
-        $text = implode(" ", $paragraphs);
+        $text = implode(' ', $paragraphs);
 
         $words = preg_split('/\s+/', trim($text));
         $words = array_slice($words, 0, mt_rand(100, 200));
@@ -36,6 +36,7 @@ class PassageFactory extends Factory
             $w = preg_split('/\s+/', trim($p));
             $w = array_slice($w, 0, 100);
             $c = trim(implode(' ', $w));
+
             return [
                 'content' => $c,
                 'word_count' => count($w),
@@ -51,6 +52,7 @@ class PassageFactory extends Factory
             $w = preg_split('/\s+/', trim($p));
             $w = array_slice($w, 0, 200);
             $c = trim(implode(' ', $w));
+
             return [
                 'content' => $c,
                 'word_count' => count($w),

@@ -3,9 +3,9 @@
 namespace App\Services;
 
 use App\DTOs\ResultData;
+use App\Exceptions\AntiCheatException;
 use App\Models\Passage;
 use App\Models\Result;
-use App\Exceptions\AntiCheatException;
 
 /**
  * Service responsible for managing typing test results.

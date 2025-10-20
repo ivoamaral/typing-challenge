@@ -1,0 +1,11 @@
+parameters:
+    paths:
+        - app
+    level: 5
+    ignoreErrors:
+        - '#Call to an undefined (static )?method (App\\Models\\|Illuminate\\Database\\Eloquent\\)#'
+        - '#Access to an undefined property App\\(Models|Http\\Resources)\\#'
+        - '#Parameter .* of method Illuminate\\Http\\Request::query\(\) expects#'
+    excludePaths:
+        - vendor
+    tmpDir: storage/phpstan

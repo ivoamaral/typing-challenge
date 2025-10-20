@@ -16,7 +16,7 @@ class StoreResultRequestTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        
+
         // Create test passage
         Passage::factory()->create(['id' => 1]);
     }
@@ -32,10 +32,10 @@ class StoreResultRequestTest extends TestCase
             'keystrokes' => [
                 ['t' => 100, 'key' => 'h'],
                 ['t' => 200, 'key' => 'e'],
-            ]
+            ],
         ];
 
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $validator = Validator::make($data, $request->rules());
 
         $this->assertTrue($validator->passes());
@@ -50,7 +50,7 @@ class StoreResultRequestTest extends TestCase
             'duration_ms' => 30000,
         ];
 
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $validator = Validator::make($data, $request->rules());
 
         $this->assertFalse($validator->passes());
@@ -67,7 +67,7 @@ class StoreResultRequestTest extends TestCase
             'duration_ms' => 30000,
         ];
 
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $validator = Validator::make($data, $request->rules());
 
         $this->assertFalse($validator->passes());
@@ -84,7 +84,7 @@ class StoreResultRequestTest extends TestCase
             'duration_ms' => 30000,
         ];
 
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $validator = Validator::make($data, $request->rules());
 
         $this->assertFalse($validator->passes());
@@ -101,7 +101,7 @@ class StoreResultRequestTest extends TestCase
             'duration_ms' => 30000,
         ];
 
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $validator = Validator::make($data, $request->rules());
 
         $this->assertFalse($validator->passes());
@@ -119,7 +119,7 @@ class StoreResultRequestTest extends TestCase
             'duration_ms' => 30000,
         ];
 
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $validator = Validator::make($data, $request->rules());
 
         $this->assertFalse($validator->passes());
@@ -137,7 +137,7 @@ class StoreResultRequestTest extends TestCase
             'duration_ms' => 30000,
         ];
 
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $validator = Validator::make($data, $request->rules());
 
         $this->assertFalse($validator->passes());
@@ -156,7 +156,7 @@ class StoreResultRequestTest extends TestCase
             'duration_ms' => 30000,
         ];
 
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $validator1 = Validator::make($data1, $request->rules());
         $this->assertTrue($validator1->passes());
 
@@ -181,7 +181,7 @@ class StoreResultRequestTest extends TestCase
             'duration_ms' => 30000,
         ];
 
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $validator = Validator::make($data, $request->rules());
 
         $this->assertFalse($validator->passes());
@@ -198,7 +198,7 @@ class StoreResultRequestTest extends TestCase
             'duration_ms' => 30000,
         ];
 
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $validator = Validator::make($data, $request->rules());
 
         $this->assertFalse($validator->passes());
@@ -217,7 +217,7 @@ class StoreResultRequestTest extends TestCase
             'duration_ms' => 30000,
         ];
 
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $validator1 = Validator::make($data1, $request->rules());
         $this->assertFalse($validator1->passes());
         $this->assertTrue($validator1->errors()->has('accuracy'));
@@ -246,7 +246,7 @@ class StoreResultRequestTest extends TestCase
             'duration_ms' => 30000,
         ];
 
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $validator1 = Validator::make($data1, $request->rules());
         $this->assertTrue($validator1->passes());
 
@@ -271,7 +271,7 @@ class StoreResultRequestTest extends TestCase
             'accuracy' => 95.2,
         ];
 
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $validator = Validator::make($data, $request->rules());
 
         $this->assertFalse($validator->passes());
@@ -288,7 +288,7 @@ class StoreResultRequestTest extends TestCase
             'duration_ms' => 'invalid',
         ];
 
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $validator = Validator::make($data, $request->rules());
 
         $this->assertFalse($validator->passes());
@@ -306,7 +306,7 @@ class StoreResultRequestTest extends TestCase
             'duration_ms' => 500, // Below minimum
         ];
 
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $validator = Validator::make($data, $request->rules());
 
         $this->assertFalse($validator->passes());
@@ -324,7 +324,7 @@ class StoreResultRequestTest extends TestCase
             'duration_ms' => 1000000, // Above maximum (15 minutes)
         ];
 
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $validator = Validator::make($data, $request->rules());
 
         $this->assertFalse($validator->passes());
@@ -343,7 +343,7 @@ class StoreResultRequestTest extends TestCase
             'duration_ms' => 1000,
         ];
 
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $validator1 = Validator::make($data1, $request->rules());
         $this->assertTrue($validator1->passes());
 
@@ -370,7 +370,7 @@ class StoreResultRequestTest extends TestCase
             'keystrokes' => null,
         ];
 
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $validator = Validator::make($data, $request->rules());
 
         $this->assertTrue($validator->passes());
@@ -387,7 +387,7 @@ class StoreResultRequestTest extends TestCase
             'keystrokes' => 'not-an-array',
         ];
 
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $validator = Validator::make($data, $request->rules());
 
         $this->assertFalse($validator->passes());
@@ -411,7 +411,7 @@ class StoreResultRequestTest extends TestCase
             'keystrokes' => $keystrokes,
         ];
 
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $validator = Validator::make($data, $request->rules());
 
         $this->assertFalse($validator->passes());
@@ -430,7 +430,7 @@ class StoreResultRequestTest extends TestCase
             'keystrokes' => [],
         ];
 
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $validator = Validator::make($data, $request->rules());
 
         $this->assertTrue($validator->passes());
@@ -453,7 +453,7 @@ class StoreResultRequestTest extends TestCase
             ],
         ];
 
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $validator = Validator::make($data, $request->rules());
 
         $this->assertTrue($validator->passes());
@@ -462,7 +462,7 @@ class StoreResultRequestTest extends TestCase
     #[Test]
     public function it_always_authorizes_requests()
     {
-        $request = new StoreResultRequest();
+        $request = new StoreResultRequest;
         $this->assertTrue($request->authorize());
     }
 }

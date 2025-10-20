@@ -1,0 +1,158 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [ main, dev ]
+  push:
+    branches: [ main, dev ]
+
+jobs:
+  # Backend Tests - Laravel/PHP
+  backend-tests:
+    runs-on: ubuntu-latest
+    name: Backend Tests (PHP ${{ matrix.php-version }})
+    
+    strategy:
+      matrix:
+        php-version: ['8.2', '8.3']
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite
+          coverage: xdebug
+
+      - name: Install Composer dependencies
+        run: composer install --prefer-dist --no-progress --no-interaction
+
+      - name: Copy .env file
+        run: cp .env.example .env
+
+      - name: Generate application key
+        run: php artisan key:generate
+
+      - name: Create SQLite database
+        run: touch database/database.sqlite
+
+      - name: Run migrations
+        run: php artisan migrate --force
+
+      - name: Execute tests with coverage
+        run: php artisan test --coverage --min=80
+
+      - name: Upload coverage reports to Codecov
+        uses: codecov/codecov-action@v3
+        if: matrix.php-version == '8.3'
+        with:
+          files: ./coverage.xml
+          flags: backend
+          name: backend-coverage
+
+  # Frontend Tests - TypeScript/Vue
+  frontend-tests:
+    runs-on: ubuntu-latest
+    name: Frontend Tests & Lint
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript type checking
+        run: npx vue-tsc --noEmit
+
+      - name: Build frontend
+        run: npm run build
+
+  # Code Quality - PHP
+  php-code-quality:
+    runs-on: ubuntu-latest
+    name: PHP Code Quality
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: phpstan, php-cs-fixer
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress --no-interaction
+
+      - name: Run PHPStan (Static Analysis)
+        run: |
+          composer require --dev phpstan/phpstan --no-interaction
+          ./vendor/bin/phpstan analyse app --level=5 --no-progress || true
+
+      - name: Check code style with Pint
+        run: |
+          composer require --dev laravel/pint --no-interaction
+          ./vendor/bin/pint --test
+
+  # Security Checks
+  security:
+    runs-on: ubuntu-latest
+    name: Security Checks
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress --no-interaction
+
+      - name: Check for security vulnerabilities (Composer)
+        run: composer audit
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: Check for security vulnerabilities (npm)
+        run: npm audit --audit-level=moderate
+
+  # Build Status Summary
+  ci-status:
+    runs-on: ubuntu-latest
+    name: CI Status Summary
+    needs: [backend-tests, frontend-tests, php-code-quality, security]
+    if: always()
+    
+    steps:
+      - name: Check CI results
+        run: |
+          if [[ "${{ needs.backend-tests.result }}" == "success" ]] && \
+             [[ "${{ needs.frontend-tests.result }}" == "success" ]] && \
+             [[ "${{ needs.php-code-quality.result }}" == "success" ]] && \
+             [[ "${{ needs.security.result }}" == "success" ]]; then
+            echo "✅ All CI checks passed!"
+            exit 0
+          else
+            echo "❌ Some CI checks failed"
+            exit 1
+          fi

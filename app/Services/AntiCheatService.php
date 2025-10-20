@@ -2,8 +2,8 @@
 
 namespace App\Services;
 
-use App\Models\Passage;
 use App\Exceptions\AntiCheatException;
+use App\Models\Passage;
 
 /**
  * Service responsible for detecting possible cheating attempts
@@ -13,15 +13,19 @@ class AntiCheatService
 {
     // WPM (Words Per Minute) limits
     private const MIN_WPM = 0.0;
+
     private const MAX_WPM = 220.0; // World record is ~212 WPM
-    
+
     // Accuracy limits
     private const MIN_ACCURACY = 0.0;
+
     private const MAX_ACCURACY = 100.0;
-    
+
     // Timing configurations
     private const CHARS_PER_SECOND_THRESHOLD = 8; // Maximum 8 characters per second
+
     private const MIN_KEYSTROKE_INTERVAL_MS = 20; // Minimum 20ms between keystrokes
+
     private const MIN_KEYSTROKES_FOR_TIMING_ANALYSIS = 20;
 
     /**
@@ -29,10 +33,10 @@ class AntiCheatService
      * Throws an HTTP 422 exception if any validation fails.
      */
     public function validateOrFail(
-        Passage $passage, 
-        float $wpm, 
-        float $accuracy, 
-        int $durationMs, 
+        Passage $passage,
+        float $wpm,
+        float $accuracy,
+        int $durationMs,
         ?array $keystrokes = null
     ): void {
         $this->validateWpm($wpm);
@@ -78,7 +82,7 @@ class AntiCheatService
     private function validateDuration(Passage $passage, int $durationMs): void
     {
         $minDurationMs = $this->calculateMinimumDuration($passage->char_count);
-        
+
         if ($durationMs < $minDurationMs) {
             throw new AntiCheatException(sprintf(
                 'Duration too short: %dms. Minimum expected: %dms for %d characters.',
@@ -104,12 +108,12 @@ class AntiCheatService
      */
     private function validateKeystrokeTiming(?array $keystrokes): void
     {
-        if (!$keystrokes || count($keystrokes) < self::MIN_KEYSTROKES_FOR_TIMING_ANALYSIS) {
+        if (! $keystrokes || count($keystrokes) < self::MIN_KEYSTROKES_FOR_TIMING_ANALYSIS) {
             return; // Not enough data for analysis
         }
 
         $averageInterval = $this->calculateAverageKeystrokeInterval($keystrokes);
-        
+
         if ($averageInterval < self::MIN_KEYSTROKE_INTERVAL_MS) {
             throw new AntiCheatException(sprintf(
                 'Unrealistic keystroke timing: %.1fms average interval. Minimum: %dms.',
@@ -126,14 +130,14 @@ class AntiCheatService
     {
         $timestamps = array_column($keystrokes, 't');
         sort($timestamps);
-        
+
         $intervals = [];
         for ($i = 1; $i < count($timestamps); $i++) {
             $intervals[] = $timestamps[$i] - $timestamps[$i - 1];
         }
-        
-        return count($intervals) > 0 
-            ? array_sum($intervals) / count($intervals) 
+
+        return count($intervals) > 0
+            ? array_sum($intervals) / count($intervals)
             : 0.0;
     }
 }

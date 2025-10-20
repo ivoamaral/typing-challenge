@@ -16,7 +16,7 @@ class ApiEndpointsTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        
+
         // Create test data
         Passage::factory()->create([
             'id' => 1,
@@ -32,19 +32,19 @@ class ApiEndpointsTest extends TestCase
         $response = $this->getJson('/api/passages/random');
 
         $response->assertStatus(200)
-                ->assertJsonStructure([
-                    'id',
-                    'title',
-                    'content',
-                    'char_count',
-                    'created_at',
-                    'updated_at'
-                ])
-                ->assertJson([
-                    'id' => 1,
-                    'title' => 'Test Passage',
-                    'char_count' => 100,
-                ]);
+            ->assertJsonStructure([
+                'id',
+                'title',
+                'content',
+                'char_count',
+                'created_at',
+                'updated_at',
+            ])
+            ->assertJson([
+                'id' => 1,
+                'title' => 'Test Passage',
+                'char_count' => 100,
+            ]);
     }
 
     #[Test]
@@ -71,28 +71,28 @@ class ApiEndpointsTest extends TestCase
                 ['t' => 400, 'key' => 'i'],
                 ['t' => 550, 'key' => 's'],
                 ['t' => 700, 'key' => ' '],
-            ]
+            ],
         ];
 
         $response = $this->postJson('/api/results', $payload);
 
         $response->assertStatus(201)
-                ->assertJsonStructure([
-                    'id',
-                    'wpm',
-                    'accuracy',
-                    'duration_ms',
-                    'rank',
-                    'percentile',
-                    'created_at'
-                ])
-                ->assertJson([
-                    'wpm' => 65.5,
-                    'accuracy' => 95.2,
-                    'duration_ms' => 45000,
-                    'rank' => 1,
-                    'percentile' => 100,
-                ]);
+            ->assertJsonStructure([
+                'id',
+                'wpm',
+                'accuracy',
+                'duration_ms',
+                'rank',
+                'percentile',
+                'created_at',
+            ])
+            ->assertJson([
+                'wpm' => 65.5,
+                'accuracy' => 95.2,
+                'duration_ms' => 45000,
+                'rank' => 1,
+                'percentile' => 100,
+            ]);
 
         $this->assertDatabaseHas('results', [
             'passage_id' => 1,
@@ -108,12 +108,12 @@ class ApiEndpointsTest extends TestCase
         $response = $this->postJson('/api/results', []);
 
         $response->assertStatus(422)
-                ->assertJsonValidationErrors([
-                    'passage_id',
-                    'wpm',
-                    'accuracy',
-                    'duration_ms'
-                ]);
+            ->assertJsonValidationErrors([
+                'passage_id',
+                'wpm',
+                'accuracy',
+                'duration_ms',
+            ]);
     }
 
     #[Test]
@@ -129,7 +129,7 @@ class ApiEndpointsTest extends TestCase
         $response = $this->postJson('/api/results', $payload);
 
         $response->assertStatus(422)
-                ->assertJsonValidationErrors(['wpm']);
+            ->assertJsonValidationErrors(['wpm']);
     }
 
     #[Test]
@@ -145,7 +145,7 @@ class ApiEndpointsTest extends TestCase
         $response = $this->postJson('/api/results', $payload);
 
         $response->assertStatus(422)
-                ->assertJsonValidationErrors(['accuracy']);
+            ->assertJsonValidationErrors(['accuracy']);
     }
 
     #[Test]
@@ -161,7 +161,7 @@ class ApiEndpointsTest extends TestCase
         $response = $this->postJson('/api/results', $payload);
 
         $response->assertStatus(422)
-                ->assertJsonValidationErrors(['passage_id']);
+            ->assertJsonValidationErrors(['passage_id']);
     }
 
     #[Test]
@@ -185,15 +185,15 @@ class ApiEndpointsTest extends TestCase
         $response = $this->getJson('/api/leaderboard');
 
         $response->assertStatus(200)
-                ->assertJsonStructure([
-                    '*' => [
-                        'id',
-                        'wpm',
-                        'accuracy',
-                        'duration_ms',
-                        'created_at'
-                    ]
-                ]);
+            ->assertJsonStructure([
+                '*' => [
+                    'id',
+                    'wpm',
+                    'accuracy',
+                    'duration_ms',
+                    'created_at',
+                ],
+            ]);
 
         // Verify ordering (highest WPM first)
         $data = $response->json();

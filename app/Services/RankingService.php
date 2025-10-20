@@ -38,23 +38,23 @@ class RankingService
             // Results with higher WPM
             $query->where('wpm', '>', $result->wpm)
                   // Results with same WPM but higher accuracy
-                  ->orWhere(function ($subQuery) use ($result) {
-                      $subQuery->where('wpm', $result->wpm)
-                               ->where('accuracy', '>', $result->accuracy);
-                  })
+                ->orWhere(function ($subQuery) use ($result) {
+                    $subQuery->where('wpm', $result->wpm)
+                        ->where('accuracy', '>', $result->accuracy);
+                })
                   // Results with same WPM and accuracy but shorter duration
-                  ->orWhere(function ($subQuery) use ($result) {
-                      $subQuery->where('wpm', $result->wpm)
-                               ->where('accuracy', $result->accuracy)
-                               ->where('duration_ms', '<', $result->duration_ms);
-                  })
+                ->orWhere(function ($subQuery) use ($result) {
+                    $subQuery->where('wpm', $result->wpm)
+                        ->where('accuracy', $result->accuracy)
+                        ->where('duration_ms', '<', $result->duration_ms);
+                })
                   // Results with identical stats but created earlier (older results rank higher)
-                  ->orWhere(function ($subQuery) use ($result) {
-                      $subQuery->where('wpm', $result->wpm)
-                               ->where('accuracy', $result->accuracy)
-                               ->where('duration_ms', $result->duration_ms)
-                               ->where('id', '<', $result->id);
-                  });
+                ->orWhere(function ($subQuery) use ($result) {
+                    $subQuery->where('wpm', $result->wpm)
+                        ->where('accuracy', $result->accuracy)
+                        ->where('duration_ms', $result->duration_ms)
+                        ->where('id', '<', $result->id);
+                });
         })->count();
     }
 

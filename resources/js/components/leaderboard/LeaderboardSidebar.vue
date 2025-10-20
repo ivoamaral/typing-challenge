@@ -3,7 +3,7 @@
     <div class="flex items-center justify-between mb-4">
       <h2 class="text-xl font-bold">Leaderboard</h2>
       <Button
-        size="small"
+        size="sm"
         :loading="isLoading"
         @click="refresh"
         :disabled="isLoading"

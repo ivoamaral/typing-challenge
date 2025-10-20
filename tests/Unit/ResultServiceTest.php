@@ -36,19 +36,19 @@ class ResultServiceTest extends TestCase
         // Mock the services
         $this->mock(AntiCheatService::class, function ($mock) {
             $mock->shouldReceive('validateOrFail')
-                 ->once()
-                 ->withAnyArgs()
-                 ->andReturn();
+                ->once()
+                ->withAnyArgs()
+                ->andReturn();
         });
 
         $this->mock(RankingService::class, function ($mock) {
             $mock->shouldReceive('calculateRankingData')
-                 ->once()
-                 ->andReturn([
-                     'rank' => 1,
-                     'percentile' => 100,
-                     'total_results' => 1,
-                 ]);
+                ->once()
+                ->andReturn([
+                    'rank' => 1,
+                    'percentile' => 100,
+                    'total_results' => 1,
+                ]);
         });
 
         $this->resultService = app(ResultService::class);
@@ -111,8 +111,8 @@ class ResultServiceTest extends TestCase
 
         $this->mock(AntiCheatService::class, function ($mock) {
             $mock->shouldReceive('validateOrFail')
-                 ->once()
-                 ->andThrow(new HttpException(422, 'Invalid WPM'));
+                ->once()
+                ->andThrow(new HttpException(422, 'Invalid WPM'));
         });
 
         $this->resultService = app(ResultService::class);
@@ -145,15 +145,15 @@ class ResultServiceTest extends TestCase
 
         $this->mock(AntiCheatService::class, function ($mock) {
             $mock->shouldReceive('validateOrFail')
-                 ->once()
-                 ->withAnyArgs()
-                 ->andReturn();
+                ->once()
+                ->withAnyArgs()
+                ->andReturn();
         });
 
         $this->mock(RankingService::class, function ($mock) {
             $mock->shouldReceive('calculateRankingData')
-                 ->once()
-                 ->andReturn(['rank' => 1, 'percentile' => 100, 'total_results' => 1]);
+                ->once()
+                ->andReturn(['rank' => 1, 'percentile' => 100, 'total_results' => 1]);
         });
 
         $this->resultService = app(ResultService::class);
@@ -190,15 +190,15 @@ class ResultServiceTest extends TestCase
 
         $this->mock(AntiCheatService::class, function ($mock) {
             $mock->shouldReceive('validateOrFail')
-                 ->once()
-                 ->withAnyArgs()
-                 ->andReturn();
+                ->once()
+                ->withAnyArgs()
+                ->andReturn();
         });
 
         $this->mock(RankingService::class, function ($mock) {
             $mock->shouldReceive('calculateRankingData')
-                 ->once()
-                 ->andReturn(['rank' => 1, 'percentile' => 100, 'total_results' => 1]);
+                ->once()
+                ->andReturn(['rank' => 1, 'percentile' => 100, 'total_results' => 1]);
         });
 
         $this->resultService = app(ResultService::class);
@@ -216,7 +216,7 @@ class ResultServiceTest extends TestCase
         $result = $this->resultService->createResult($resultData);
 
         $this->assertArrayHasKey('result', $result);
-        
+
         // Check that keystrokes are stored and can be retrieved
         $storedResult = Result::find($result['result']->id);
         $this->assertEquals($keystrokes, $storedResult->keystrokes);
