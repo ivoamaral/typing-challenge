@@ -98,7 +98,7 @@ jobs:
       - name: Run PHPStan (Static Analysis)
         run: |
           composer require --dev phpstan/phpstan --no-interaction
-          ./vendor/bin/phpstan analyse app --level=5 --no-progress || true
+          ./vendor/bin/phpstan analyse app --level=5 --no-progress --memory-limit=256M || true
 
       - name: Check code style with Pint
         run: |

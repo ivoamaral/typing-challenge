@@ -7,18 +7,12 @@
 #### **Main CI Pipeline** (`.github/workflows/ci.yml`)
 - ✅ Backend tests on PHP 8.2 and 8.3
 - ✅ Code coverage reporting (min 80%)
-- ✅ PHPStan static analysis (level 5)
+- ✅ PHPStan static analysis (level 5) with 256MB memory limit
 - ✅ Laravel Pint code style checking
 - ✅ Frontend TypeScript type checking
 - ✅ Vue build verification
 - ✅ Security audits for Composer and npm
 - ✅ Final status summary job
-
-#### **Code Quality Pipeline** (`.github/workflows/code-quality.yml`)
-- ✅ ESLint analysis for JavaScript/TypeScript/Vue
-- ✅ Prettier formatting checks
-- ✅ CodeQL security scanning (PHP and JavaScript)
-- ✅ Dependency review on PRs
 
 #### **Dependabot** (`.github/dependabot.yml`)
 - ✅ Automated weekly updates for npm packages

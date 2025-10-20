@@ -22,23 +22,14 @@ Runs on every pull request and push to `main` or `dev` branches.
 - Ensures no build errors
 
 #### PHP Code Quality
-- **PHPStan**: Static analysis (level 5)
+- **PHPStan**: Static analysis (level 5) with 256MB memory limit
 - **Laravel Pint**: Code style checker
 
 #### Security Checks
 - Composer dependency audit
 - npm dependency audit
 
-### 2. **Code Quality Analysis** (`.github/workflows/code-quality.yml`)
-
-Additional checks for code quality:
-
-- **ESLint**: JavaScript/TypeScript/Vue linting
-- **Prettier**: Code formatting verification
-- **CodeQL**: Security vulnerability scanning
-- **Dependency Review**: Checks for vulnerable dependencies
-
-### 3. **Dependabot** (`.github/dependabot.yml`)
+### 2. **Dependabot** (`.github/dependabot.yml`)
 
 Automatically creates PRs for dependency updates:
 - npm packages (weekly)

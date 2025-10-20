@@ -1,7 +1,6 @@
 # ⚡ Typing Challenge
 
 ![CI](https://github.com/ivoamaral/typing-challenge/workflows/CI/badge.svg)
-![Code Quality](https://github.com/ivoamaral/typing-challenge/workflows/Code%20Quality%20&%20Analysis/badge.svg)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 A modern typing speed test application built with Laravel 11 and Vue 3 + TypeScript. Test your typing speed, track accuracy, and compete on the global leaderboard.
