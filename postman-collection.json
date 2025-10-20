@@ -1,0 +1,75 @@
+{
+  "info": {
+    "name": "Typing Challenge API",
+    "description": "Collection for testing the Typing Challenge API endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get Random Passage",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/passages/random",
+          "host": ["{{baseUrl}}"],
+          "path": ["passages", "random"]
+        }
+      }
+    },
+    {
+      "name": "Submit Result",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"passage_id\": 1,\n  \"wpm\": 65.5,\n  \"accuracy\": 95.2,\n  \"duration_ms\": 45000,\n  \"keystrokes\": [\n    {\"t\": 100, \"key\": \"h\"},\n    {\"t\": 250, \"key\": \"e\"},\n    {\"t\": 400, \"key\": \"l\"},\n    {\"t\": 550, \"key\": \"l\"},\n    {\"t\": 700, \"key\": \"o\"}\n  ]\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/results",
+          "host": ["{{baseUrl}}"],
+          "path": ["results"]
+        }
+      }
+    },
+    {
+      "name": "Get Leaderboard",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/leaderboard",
+          "host": ["{{baseUrl}}"],
+          "path": ["leaderboard"]
+        }
+      }
+    }
+  ]
+}
