@@ -32,6 +32,16 @@ export const useTypingTestStore = defineStore('typingTest', () => {
   });
 
   const accuracy = computed(() => {
+    // If we have keystroke data, use it for more accurate calculation
+    if (keystrokes.value.length > 0) {
+      const correctKeys = keystrokes.value.filter(k => k.is_correct && k.key !== 'Backspace').length;
+      const totalKeys = keystrokes.value.filter(k => k.key !== 'Backspace').length;
+      
+      if (totalKeys === 0) return 100;
+      return Math.round((correctKeys / totalKeys) * 100);
+    }
+    
+    // Fallback to string comparison if no keystroke data
     if (!passage.value || userInput.value.length === 0) return 100;
     
     const passageContent = passage.value.content;
@@ -92,12 +102,13 @@ export const useTypingTestStore = defineStore('typingTest', () => {
     }
   }
 
-  function addKeystroke(key: string) {
+  function addKeystroke(key: string, isCorrect: boolean) {
     if (!startTime.value) return;
     
     keystrokes.value.push({
       key,
       t: Date.now() - startTime.value,
+      is_correct: isCorrect,
     });
   }
 

@@ -19,7 +19,9 @@
         </div>
         <div class="text-center">
           <p class="text-sm text-gray-600">Accuracy</p>
-          <p class="text-3xl font-bold text-green-600">{{ store.accuracy }}%</p>
+          <p class="text-3xl font-bold" :class="store.accuracy >= 95 ? 'text-green-600' : store.accuracy >= 80 ? 'text-yellow-600' : 'text-red-600'">
+            {{ store.accuracy }}%
+          </p>
         </div>
         <div class="text-center">
           <p class="text-sm text-gray-600">Progress</p>
@@ -131,7 +133,12 @@ function handleKeyDown(event: KeyboardEvent) {
 
   // Record keystroke for anti-cheat
   if (event.key.length === 1 || event.key === 'Backspace' || event.key === ' ') {
-    store.addKeystroke(event.key);
+    // Check if the key is correct
+    const currentPosition = userInput.value.length;
+    const expectedChar = store.passage?.content[currentPosition];
+    const isCorrect = event.key === expectedChar;
+    
+    store.addKeystroke(event.key, isCorrect);
   }
 }
 

@@ -19,4 +19,5 @@ export interface ResultSubmission {
 export interface Keystroke {
   key: string;
   t: number; // timestamp in milliseconds
+  is_correct: boolean;
 }
