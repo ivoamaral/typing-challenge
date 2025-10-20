@@ -17,8 +17,8 @@ class RankingServiceTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        
-        $this->rankingService = new RankingService();
+
+        $this->rankingService = new RankingService;
     }
 
     #[Test]

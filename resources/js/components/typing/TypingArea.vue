@@ -61,7 +61,6 @@
         class="w-full p-4 border-2 border-gray-300 rounded-lg focus:border-primary-500 focus:outline-none font-mono text-lg"
         :class="{ 'border-green-500': store.isComplete }"
         placeholder="Start typing here..."
-        :disabled="store.testState === 'finished'"
         rows="4"
       ></textarea>
 

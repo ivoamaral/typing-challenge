@@ -1,9 +1,9 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LeaderboardController;
 use App\Http\Controllers\PassageController;
 use App\Http\Controllers\ResultController;
-use App\Http\Controllers\LeaderboardController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/passages/random', [PassageController::class, 'random']);
 

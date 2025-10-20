@@ -19,7 +19,7 @@ class ResultController extends Controller
 
     /**
      * Store a new typing test result.
-     * 
+     *
      * Validates the request, processes the result through business logic,
      * and returns a standardized response with ranking information.
      */

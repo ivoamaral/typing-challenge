@@ -1,5 +1,8 @@
 # ⚡ Typing Challenge
 
+![CI](https://github.com/ivoamaral/typing-challenge/workflows/CI/badge.svg)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 A modern typing speed test application built with Laravel 11 and Vue 3 + TypeScript. Test your typing speed, track accuracy, and compete on the global leaderboard.
 
 ## ✨ Features
@@ -204,3 +207,72 @@ The application includes sophisticated anti-cheat detection:
 API endpoints are protected with rate limiting:
 - **60 requests per minute** per IP address
 - Applies to all API routes
+## 🔄 CI/CD & Code Quality
+
+This project uses GitHub Actions for continuous integration and automated quality checks.
+
+### Automated Checks on Pull Requests
+
+Every PR automatically runs:
+
+#### Backend
+- ✅ PHPUnit tests on PHP 8.2 and 8.3
+- ✅ Code coverage check (minimum 80%)
+- ✅ PHPStan static analysis (level 5)
+- ✅ Laravel Pint code style verification
+- ✅ Composer security audit
+
+#### Frontend
+- ✅ TypeScript type checking
+- ✅ Vue application build
+- ✅ ESLint code linting
+- ✅ Prettier formatting check
+- ✅ npm security audit
+
+#### Security
+- ✅ CodeQL vulnerability scanning
+- ✅ Dependency review
+- ✅ Automated dependency updates via Dependabot
+
+### Local Quality Checks
+
+Run quality checks before pushing:
+
+```bash
+# Backend
+php artisan test --coverage          # Run tests with coverage
+./vendor/bin/phpstan analyse app     # Static analysis
+./vendor/bin/pint                    # Fix code style
+
+# Frontend
+npm run type-check                   # TypeScript checking
+npm run lint                         # ESLint
+npm run format                       # Prettier formatting
+npm test                            # Run all checks
+```
+
+### Configuration Files
+
+- **`.github/workflows/ci.yml`**: Main CI pipeline
+- **`.github/workflows/code-quality.yml`**: Code quality checks
+- **`.github/dependabot.yml`**: Dependency updates
+- **`phpstan.neon`**: PHPStan configuration
+- **`pint.json`**: Laravel Pint rules
+- **`.eslintrc.json`**: ESLint configuration
+- **`.prettierrc.json`**: Prettier rules
+
+📖 **Full CI Guide**: See [`.github/CI_GUIDE.md`](.github/CI_GUIDE.md) for detailed documentation.
+
+## 🤝 Contributing
+
+Contributions are welcome! Please follow these steps:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Run quality checks locally
+4. Commit your changes (`git commit -m 'Add some amazing feature'`)
+5. Push to the branch (`git push origin feature/amazing-feature`)
+6. Open a Pull Request using the template
+
+All PRs must pass CI checks before merging.
+

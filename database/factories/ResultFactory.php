@@ -17,11 +17,11 @@ class ResultFactory extends Factory
     {
         // Create realistic WPM distribution (most people type between 40-80 WPM)
         $wpm = $this->faker->numberBetween(35, 120);
-        
+
         // Accuracy tends to be higher for slower typists
         $baseAccuracy = max(75, 100 - ($wpm - 40) * 0.2);
         $accuracy = $this->faker->numberBetween(
-            max(70, $baseAccuracy - 10), 
+            max(70, $baseAccuracy - 10),
             min(100, $baseAccuracy + 5)
         );
 
@@ -60,13 +60,13 @@ class ResultFactory extends Factory
             // Add some variance to timing (±30%)
             $interval = $avgInterval * $this->faker->numberBetween(70, 130) / 100;
             $currentTime += max(20, $interval); // Minimum 20ms between keystrokes
-            
+
             $keystrokes[] = [
                 't' => (int) $currentTime,
                 'key' => $this->faker->randomElement([
                     'a', 'e', 'i', 'o', 'u', 't', 'n', 's', 'h', 'r', 'd', 'l', 'c', 'u', 'f', 'p',
-                    'g', 'w', 'y', 'b', 'v', 'k', 'j', 'x', 'q', 'z', ' ', '.', ',', ';'
-                ])
+                    'g', 'w', 'y', 'b', 'v', 'k', 'j', 'x', 'q', 'z', ' ', '.', ',', ';',
+                ]),
             ];
         }
 
@@ -81,7 +81,7 @@ class ResultFactory extends Factory
         return $this->state(function (array $attributes) {
             $wpm = $this->faker->numberBetween(90, 140);
             $accuracy = $this->faker->numberBetween(95, 100);
-            
+
             return [
                 'wpm' => $wpm,
                 'accuracy' => $accuracy,
@@ -97,7 +97,7 @@ class ResultFactory extends Factory
         return $this->state(function (array $attributes) {
             $wpm = $this->faker->numberBetween(20, 45);
             $accuracy = $this->faker->numberBetween(70, 85);
-            
+
             return [
                 'wpm' => $wpm,
                 'accuracy' => $accuracy,
@@ -114,7 +114,7 @@ class ResultFactory extends Factory
             $wpm = $this->faker->numberBetween(40, 100);
             $expectedDurationSec = ($passage->char_count / 5) / ($wpm / 60);
             $durationMs = (int) ($expectedDurationSec * 1000);
-            
+
             return [
                 'passage_id' => $passage->id,
                 'duration_ms' => max(5000, $durationMs),
@@ -169,7 +169,7 @@ class ResultFactory extends Factory
     {
         $keystrokes = [];
         $currentTime = 100;
-        
+
         for ($i = 0; $i < 30; $i++) {
             $keystrokes[] = [
                 't' => $currentTime,
@@ -177,7 +177,7 @@ class ResultFactory extends Factory
             ];
             $currentTime += 10; // 10ms intervals (too fast)
         }
-        
+
         return $keystrokes;
     }
 }

@@ -1,12 +1,8 @@
 <template>
   <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
-    <div :class="rankBadgeClass" class="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm">
-      {{ entry.rank }}
-    </div>
-
     <div class="flex-1 min-w-0">
       <div class="font-medium text-gray-900 truncate">
-        {{ entry.user_name || 'Anonymous' }}
+        {{ 'Anonymous' }}
       </div>
       <div class="text-xs text-gray-500">
         {{ formatDate(entry.created_at) }}
@@ -25,27 +21,13 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
 import type { LeaderboardEntry } from '@/types/leaderboard';
 
 interface Props {
   entry: LeaderboardEntry;
 }
 
-const props = defineProps<Props>();
-
-const rankBadgeClass = computed(() => {
-  switch (props.entry.rank) {
-    case 1:
-      return 'bg-yellow-400 text-yellow-900';
-    case 2:
-      return 'bg-gray-300 text-gray-900';
-    case 3:
-      return 'bg-orange-400 text-orange-900';
-    default:
-      return 'bg-primary-100 text-primary-700';
-  }
-});
+defineProps<Props>();
 
 function formatDate(dateString: string): string {
   const date = new Date(dateString);

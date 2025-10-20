@@ -17,7 +17,7 @@ class RateLimitingTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        
+
         // Create test passage
         Passage::factory()->create([
             'id' => 1,
@@ -30,7 +30,7 @@ class RateLimitingTest extends TestCase
         RateLimiter::clear('127.0.0.1');
         RateLimiter::clear('api:127.0.0.1');
         Cache::flush();
-        
+
         // Force clear all throttle keys
         Cache::flush();
     }
@@ -80,9 +80,9 @@ class RateLimitingTest extends TestCase
         // 6th request should be rate limited
         $response = $this->postJson('/api/results', $payload);
         $response->assertStatus(429) // Too Many Requests
-                ->assertJson([
-                    'message' => 'Too Many Attempts.'
-                ]);
+            ->assertJson([
+                'message' => 'Too Many Attempts.',
+            ]);
 
         // Only 5 results should be in database
         $this->assertEquals(5, Result::count());
@@ -101,8 +101,8 @@ class RateLimitingTest extends TestCase
         $response = $this->postJson('/api/results', $payload);
 
         $response->assertStatus(201)
-                ->assertHeader('X-RateLimit-Limit', '5')
-                ->assertHeader('X-RateLimit-Remaining', '4');
+            ->assertHeader('X-RateLimit-Limit', '5')
+            ->assertHeader('X-RateLimit-Remaining', '4');
     }
 
     #[Test]
@@ -146,7 +146,7 @@ class RateLimitingTest extends TestCase
         // Next request should include Retry-After header
         $response = $this->postJson('/api/results', $payload);
         $response->assertStatus(429)
-                ->assertHeader('X-RateLimit-Remaining', '0');
+            ->assertHeader('X-RateLimit-Remaining', '0');
 
         $this->assertTrue($response->headers->has('Retry-After'));
         $retryAfter = $response->headers->get('Retry-After');
@@ -180,7 +180,7 @@ class RateLimitingTest extends TestCase
         // Should work again
         $response = $this->postJson('/api/results', $payload);
         $response->assertStatus(201)
-                ->assertHeader('X-RateLimit-Remaining', '4');
+            ->assertHeader('X-RateLimit-Remaining', '4');
     }
 
     #[Test]
@@ -204,9 +204,9 @@ class RateLimitingTest extends TestCase
 
         // Simulate different IP address
         $response2 = $this->postJson('/api/results', $payload, [
-            'REMOTE_ADDR' => '192.168.1.100'
+            'REMOTE_ADDR' => '192.168.1.100',
         ]);
-        
+
         // Different IP should still work
         $response2->assertStatus(201);
     }
@@ -301,11 +301,11 @@ class RateLimitingTest extends TestCase
         }
 
         $response = $this->postJson('/api/results', $payload);
-        
+
         $response->assertStatus(429)
-                ->assertJson([
-                    'message' => 'Too Many Attempts.'
-                ]);
+            ->assertJson([
+                'message' => 'Too Many Attempts.',
+            ]);
     }
 
     #[Test]
